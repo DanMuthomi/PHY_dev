@@ -1,0 +1,30 @@
+Building:
+1: 'make clean'
+2: 'make'
+
+Flashing:
+1: 'python3 ../PHY62x2-master/Utils/rdwr_phy62x2.py --port /dev/ttyUSB0 --baud 500000 --erase wf 0 build/hello_world.bin'
+	-Using python3, link to read/write python file
+	-Define port device is on and set baud rate
+	-Erase and write built .bin file
+2: 'python3 ../PHY62x2-master/Utils/rdwr_phy62x2.py --port /dev/ttyUSB0 --reset'
+	-Reset chip
+
+Flashing instructions:
+-Set 'TM' pin to 'GND'
+-Place 3 jumpers to 'RXD', 'TXD' and 'V3.3' jumper pins
+-Press and hold 'RST_N' pin
+-while holding 'RST_N', connect USB-C cable 
+-Run command 1 in flashing section
+-Hold for a few seconds then release 'RST_N' to complete flashing
+-Unplug and press and hold 'RST_N' again to run reset command 2
+
+Debug:
+1: './../../debug.sh'
+	-Run debug script
+2: 'picocom /dev/ttyUSB0 -b 115200'
+	-Alternative, runnning picocom directly
+
+Erase flash:
+1: 'python3 ./rdwr_phy62x2.py -p /dev/ttyUSB0 -b 1000000 -r ea'
+	-To erase and exit fct mode
